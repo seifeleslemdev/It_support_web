@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>IT Support Website - Contact</title>  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Support Website - Contact</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
@@ -18,22 +21,23 @@
   <section aria-labelledby="contact-form-title">
       <h2 id="contact-form-title">Contact and problem form</h2>
       <form action="/submit-contact" method="post" enctype="multipart/form-data">
-        
+        <div class="form-field">
           <label for="name">Name</label>
           <input id="name" name="name" type="text" autocomplete="name" required>
-
-        
+        </div>
+        <div class="form-field">
           <label for="email">Email</label>
           <input id="email" name="email" type="email" autocomplete="email" required>
-        <br>
+        </div>
+        <div class="form-field">
           <label for="phone">Phone</label>
           <input id="phone" name="phone" type="tel" autocomplete="tel">
-
-        
+        </div>
+        <div class="form-field">
           <label for="contact-date">Preferred contact date</label>
           <input id="contact-date" name="contact-date" type="date">
-
-        
+        </div>
+        <div class="form-field full-width">
           <label for="device">Device</label>
           <select id="device" name="device" required>
             <option value="">Choose a device</option>
@@ -43,9 +47,7 @@
             <option value="printer">Printer or accessory</option>
             <option value="other">Other</option>
           </select>
-          <br>
-          <br>
-
+        </div>
         <fieldset class="full-width">
           <legend>What do you need help with?</legend>
           <label><input type="checkbox" name="topics" value="hardware"> Device or hardware</label>
@@ -54,27 +56,25 @@
           <label><input type="checkbox" name="topics" value="security"> Account security</label>
           <label><input type="checkbox" name="topics" value="files"> Files or backup</label>
         </fieldset>
-        <br>
-        <section class="full-width">
-          <label for="problem-description">Problem description and error messages</label><br>
+        <div class="form-field full-width">
+          <label for="problem-description">Problem description and error messages</label>
           <textarea id="problem-description" name="problem-description" rows="7" required></textarea>
-        </section>
-
-        <section class="full-width">
+        </div>
+        <div class="form-field full-width">
           <label for="screenshots">Choose images or screenshots of the problem</label>
           <input id="screenshots" name="screenshots" type="file" accept="image/*" multiple>
-        </section>
-
-        <section class="full-width">
+        </div>
+        <div class="form-actions">
           <button type="submit">Send request</button>
           <button type="reset">Reset form</button>
+        </div>
       </form>
       <p>Submitting this example form requires a server endpoint to receive the request and uploaded images.</p>
     </section>
 
     <section aria-labelledby="availability-title">
       <h2 id="availability-title">Support availability</h2>
-      <table border="1">
+      <table>
         <caption>Typical response schedule</caption>
         <thead>
           <tr>
@@ -106,14 +106,16 @@
       <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Zx3BQMpDJxM" title="Basic computer troubleshooting for beginners" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       <p><a href="https://www.youtube.com/watch?v=Zx3BQMpDJxM">Watch the troubleshooting video on YouTube</a></p>
     </section>
-   <fieldset>
-          <legend>Rate this project</legend>
-          <label><input type="radio" name="project-rating" value="1" required> &#9733;</label>
-          <label><input type="radio" name="project-rating" value="2"> &#9733;&#9733;</label>
-          <label><input type="radio" name="project-rating" value="3"> &#9733;&#9733;&#9733;</label>
-          <label><input type="radio" name="project-rating" value="4"> &#9733;&#9733;&#9733;&#9733;</label>
-          <label><input type="radio" name="project-rating" value="5"> &#9733;&#9733;&#9733;&#9733;&#9733;</label>
-        </fieldset>
+    <fieldset class="rating">
+      <legend>Rate this project</legend>
+      <div class="rating-stars">
+        <label><input type="radio" name="project-rating" value="5" aria-label="5 stars" required><span aria-hidden="true">&#9733;</span></label>
+        <label><input type="radio" name="project-rating" value="4" aria-label="4 stars"><span aria-hidden="true">&#9733;</span></label>
+        <label><input type="radio" name="project-rating" value="3" aria-label="3 stars"><span aria-hidden="true">&#9733;</span></label>
+        <label><input type="radio" name="project-rating" value="2" aria-label="2 stars"><span aria-hidden="true">&#9733;</span></label>
+        <label><input type="radio" name="project-rating" value="1" aria-label="1 star"><span aria-hidden="true">&#9733;</span></label>
+      </div>
+    </fieldset>
   </main>
 
   <footer>

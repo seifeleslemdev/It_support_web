@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IT Support Website - Services</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
@@ -18,7 +19,8 @@
   <main>
 
     <section aria-labelledby="service-list-title">
-      <h2 id="service-list-title">Choose a service</h2>
+      <h1 id="service-list-title">Technology support, made simple</h1>
+      <p>Practical help for the devices, software, and networks you rely on every day.</p>
       <ul class="service-list">
         <li><h3>Help desk</h3><p>Get guidance for error messages, slow devices, and everyday IT questions.</p></li>
         <li><h3>Device support</h3><p>Set up computers, printers, accessories, and other hardware.</p></li>
@@ -31,7 +33,7 @@
 
     <section aria-labelledby="price-title">
       <h2 id="price-title">Service options and estimated prices</h2>
-      <table border="1">
+      <table>
         <caption>Example prices for common support requests</caption>
         <thead>
           <tr>
@@ -88,50 +90,59 @@
       <h2 id="ticket-title">Create a support ticket</h2>
       <p>Describe the problem and select your system so the support team can understand the request.</p>
       <form id="ticket-form" action="/submit-ticket" method="post" enctype="multipart/form-data">
-        <label for="ticket-name">Your name</label><br>
-        <input id="ticket-name" name="name" type="text" autocomplete="name" required><br><br>
-
-        <label for="ticket-email">Email</label><br>
-        <input id="ticket-email" name="email" type="email" autocomplete="email" required><br><br>
-
-        <label for="device-type">Device type</label><br>
-        <select id="device-type" name="device-type" required>
-          <option value="">Choose a device</option>
-          <option value="desktop">Desktop computer</option>
-          <option value="laptop">Laptop</option>
-          <option value="phone">Phone or tablet</option>
-          <option value="other">Other</option>
-        </select><br><br>
-
-        <label for="operating-system">Operating system</label><br>
-        <select id="operating-system" name="operating-system" required>
-          <option value="">Choose an operating system</option>
-          <option value="windows">Windows</option>
-          <option value="macos">macOS</option>
-          <option value="linux">Linux</option>
-          <option value="android">Android</option>
-          <option value="other">Other or not sure</option>
-        </select><br><br>
-
-        <label for="problem-type">Problem type</label><br>
-        <select id="problem-type" name="problem-type" required>
-          <option value="">Choose a problem</option>
-          <option value="hardware">Hardware or device</option>
-          <option value="software">Software or application</option>
-          <option value="network">Network or Wi-Fi</option>
-          <option value="account">Account or security</option>
-          <option value="files">Files or backup</option>
-          <option value="other">Other</option>
-        </select><br><br>
-
-        <label for="problem-description">Describe the problem and any error message</label><br>
-        <textarea id="problem-description" name="problem-description" rows="6" required></textarea><br><br>
-
-        <label for="problem-image">Attach screenshots or photos (images only)</label><br>
-        <input id="problem-image" name="problem-image" type="file" accept="image/*" multiple><br><br>
-
-        <button type="submit">Submit support request</button>
-        <button type="reset">Clear form</button><br>
+        <div class="form-field">
+          <label for="ticket-name">Your name</label>
+          <input id="ticket-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="form-field">
+          <label for="ticket-email">Email</label>
+          <input id="ticket-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="form-field">
+          <label for="device-type">Device type</label>
+          <select id="device-type" name="device-type" required>
+            <option value="">Choose a device</option>
+            <option value="desktop">Desktop computer</option>
+            <option value="laptop">Laptop</option>
+            <option value="phone">Phone or tablet</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="operating-system">Operating system</label>
+          <select id="operating-system" name="operating-system" required>
+            <option value="">Choose an operating system</option>
+            <option value="windows">Windows</option>
+            <option value="macos">macOS</option>
+            <option value="linux">Linux</option>
+            <option value="android">Android</option>
+            <option value="other">Other or not sure</option>
+          </select>
+        </div>
+        <div class="form-field full-width">
+          <label for="problem-type">Problem type</label>
+          <select id="problem-type" name="problem-type" required>
+            <option value="">Choose a problem</option>
+            <option value="hardware">Hardware or device</option>
+            <option value="software">Software or application</option>
+            <option value="network">Network or Wi-Fi</option>
+            <option value="account">Account or security</option>
+            <option value="files">Files or backup</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-field full-width">
+          <label for="problem-description">Describe the problem and any error message</label>
+          <textarea id="problem-description" name="problem-description" rows="6" required></textarea>
+        </div>
+        <div class="form-field full-width">
+          <label for="problem-image">Attach screenshots or photos (images only)</label>
+          <input id="problem-image" name="problem-image" type="file" accept="image/*" multiple>
+        </div>
+        <div class="form-actions">
+          <button type="submit">Submit support request</button>
+          <button type="reset">Clear form</button>
+        </div>
       </form>
       <p>This HTML form is a demonstration; receiving and tracking tickets requires a server.</p>
     </section>
